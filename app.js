@@ -30,6 +30,7 @@ const nextQusetBtn = document.querySelector(".next-quset");
 const languageCatBtn = document.querySelector(".language-cat");
 const techCatBtn = document.querySelector(".tech-cat");
 const restartGameBtn = document.querySelector(".restart-game");
+const resultBtn = document.querySelector(".result__btn");
 
 const container = document.querySelector(".container");
 const selectCateguryBox = document.querySelector(".select-categury");
@@ -41,6 +42,13 @@ const endScore = document.querySelector(".end__score");
 const entTitle = document.querySelector(".ent__title");
 const importantBox = document.querySelector(".important-box");
 
+const resultBox = document.querySelector(".result-box");
+const resultTitle = document.querySelector(".result__title");
+const resultTitleQuest = document.querySelector(".result__title-quest");
+const resultAnswerQuest = document.querySelector(".result__answer-quest");
+const resultAnswerUser = document.querySelector(".result__answer-user");
+const resultImg = document.querySelector(".result__img");
+
 const answer1 = document.querySelector(".answer-1");
 const answer2 = document.querySelector(".answer-2");
 const answer3 = document.querySelector(".answer-3");
@@ -49,39 +57,83 @@ const answer4 = document.querySelector(".answer-4");
 let questionIndex = 0;
 let userChoose = "";
 let userScore = 0;
-let answerBoxInner = "";
+let answerBoxInner = "بدون پاسخ";
 
+const showResultModal = () => {
+    resultBox.classList.remove("display-none");
+    container.classList.add("blur");
+    resultAnswerUser.innerHTML = "";
+    if (userChoose === "languageQuestions") {
+        resultTitleQuest.innerHTML = `سوال : ${languageQuestions[questionIndex].title}`;
+        resultAnswerQuest.innerHTML = `<b>پاسخ درست</b> : ${languageQuestions[questionIndex].mainAnswer}`;
+        resultAnswerUser.innerHTML = `<b>پاسخ شما</b> : ${answerBoxInner}`;
+        if (answerBoxInner === languageQuestions[questionIndex].mainAnswer) {
+            resultTitle.innerHTML = "پاسخ شما درست بود.";
+            resultImg.setAttribute("src", "images/large_71569afa-034b-4f46-b6d5-2f8bb53fc104.webp");
+        } else {
+            resultTitle.innerHTML = "پاسخ شما نادرست بود.";
+            resultImg.setAttribute("src", "images/nody-دانلود-براش-تیک-برای-فتوشاپ-1635574231.png");
+        }
+    } else if (userChoose === "mathQuestions") {
+        resultTitleQuest.innerHTML = `سوال : ${mathQuestions[questionIndex].title}`;
+        resultAnswerQuest.innerHTML = `<b>پاسخ درست</b> : ${mathQuestions[questionIndex].mainAnswer}`;
+        resultAnswerUser.innerHTML = `<b>پاسخ شما</b> : ${answerBoxInner}`;
+        if (answerBoxInner === mathQuestions[questionIndex].mainAnswer) {
+            resultTitle.innerHTML = "پاسخ شما درست بود.";
+            resultImg.setAttribute("src", "images/large_71569afa-034b-4f46-b6d5-2f8bb53fc104.webp");
+        } else {
+            resultTitle.innerHTML = "پاسخ شما نادرست بود.";
+            resultImg.setAttribute("src", "images/nody-دانلود-براش-تیک-برای-فتوشاپ-1635574231.png");
+        }
+    } else if (userChoose === "techQuestions") {
+        resultTitleQuest.innerHTML = `سوال : ${techQuestions[questionIndex].title}`;
+        resultAnswerQuest.innerHTML = `<b>پاسخ درست</b> : ${techQuestions[questionIndex].mainAnswer}`;
+        resultAnswerUser.innerHTML = `<b>پاسخ شما</b> : ${answerBoxInner}`;
+        if (answerBoxInner === techQuestions[questionIndex].mainAnswer) {
+            resultTitle.innerHTML = "پاسخ شما درست بود.";
+            resultImg.setAttribute("src", "images/large_71569afa-034b-4f46-b6d5-2f8bb53fc104.webp");
+        } else {
+            resultTitle.innerHTML = "پاسخ شما نادرست بود.";
+            resultImg.setAttribute("src", "images/nody-دانلود-براش-تیک-برای-فتوشاپ-1635574231.png");
+        }
+    }
+}
 const nextQuestionHandller = () => {
     if (userChoose === "languageQuestions") {
         if (answerBoxInner === languageQuestions[questionIndex].mainAnswer) {
             userScore += 1;
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             languageQuestionsHandller();
         } else {
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             languageQuestionsHandller();
         }
     } else if (userChoose === "mathQuestions") {
         if (answerBoxInner === mathQuestions[questionIndex].mainAnswer) {
             userScore += 1;
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             mathQuestionsHandller();
         } else {
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             mathQuestionsHandller();
         }
     } else if (userChoose === "techQuestions") {
         if (answerBoxInner === techQuestions[questionIndex].mainAnswer) {
             userScore += 1;
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             techQuestionsHandller();
         } else {
             questionIndex++;
+            answerBoxInner = "بدون پاسح";
             techQuestionsHandller();
         }
     }
-    console.log(userScore);
-
+    resultBox.classList.add("display-none");
     answer1.classList.remove("answer-clicked");
     answer2.classList.remove("answer-clicked");
     answer3.classList.remove("answer-clicked");
@@ -214,8 +266,9 @@ answer2.addEventListener("click", selectHandller2);
 answer3.addEventListener("click", selectHandller3);
 answer4.addEventListener("click", selectHandller4);
 
-nextQusetBtn.addEventListener("click", nextQuestionHandller);
+nextQusetBtn.addEventListener("click", showResultModal);
 restartGameBtn.addEventListener("click", restartGameHandller);
+resultBtn.addEventListener("click", nextQuestionHandller);
 
 techCatBtn.addEventListener("click", techQuestionsHandller);
 languageCatBtn.addEventListener("click", languageQuestionsHandller);

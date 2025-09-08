@@ -172,7 +172,7 @@ body {
 }
 
 .big-box {
-    width: 600px;
+    max-width: 600px;
     height: 300px;
     margin-inline: auto;
     position: relative;
@@ -346,6 +346,7 @@ body {
     color: #fff;
     border-bottom: 3px solid red;
     text-align: center;
+    word-wrap: break-word;
 }
 
 .important-title {
@@ -474,6 +475,7 @@ body {
     box-shadow: 1px 1px 5px 1px #02423929;
     transition: all 70ms ease-in-out;
     font-size: 11px;
+    margin-right: 0;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
@@ -513,4 +515,167 @@ body {
 
 .bad-bg {
     background-color: red;
+}
+
+
+/* 
+========================
+----- Result Box -------
+========================
+*/
+
+
+
+.result-box {
+    width: 270px;
+    min-height: 310px;
+    max-height: 380px;
+    background-color: #fff;
+    border-radius: .7rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    position: absolute;
+    text-align: center;
+    top: 50px;
+    right: 165px;
+    border: 3px solid black;
+}
+
+.result__img {
+    width: 30px;
+    margin-top: 20px;
+}
+
+.result__title {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+}
+
+.result__title::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 2px;
+    background-color: rgb(0, 0, 0);
+    top: 110px;
+    right: 35px;
+}
+
+.result__title-quest {
+    width: 200px;
+    text-align: start;
+    margin-inline: auto;
+    font-size: 15px;
+    line-height: 25px;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.result__answer-quest {
+    width: 200px;
+    text-align: start;
+    margin-inline: auto;
+    font-size: 15px;
+    margin-bottom: 1rem;
+}
+.result__answer-quest > b{
+    font-weight: 900;
+}
+.result__answer-user {
+    width: 200px;
+    text-align: start;
+    margin-inline: auto;
+    font-size: 15px;
+    margin-bottom: 1rem;
+}
+.result__answer-user > b{
+    font-weight: 900;
+}
+
+.result__btn {
+    width: 70px;
+    height: 30px;
+    border: none;
+    border-radius: .5rem;
+    background-color: rgba(0, 128, 0, 0.702);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 1px 1px 5px 1px #02423929;
+    transition: all 70ms ease-in-out;
+    font-size: 11px;
+    margin-top: .5rem;
+}
+
+.result__btn:hover {
+    transform: scale(1.1);
+    padding-bottom: 3px;
+    background-color: #08ae98;
+}
+
+
+
+
+
+@media screen and (max-width : 570px){
+    .important-box{
+        width: 400px;
+        height: 60px;
+        line-height: 18px;
+        right: 70px;
+    }
+    .select-categury{
+        right: 190px;
+        top: 140px;
+    }
+}
+@media screen and (max-width : 500px){
+    .container{
+        width: 320px;
+        min-height: 480px;
+    }
+    .big-box{
+        width: 320px;
+    }
+    .main-box{
+        flex-direction: column;
+    }
+    .question-bar{
+        /* margin-right: 60px; */
+        margin-bottom: 2rem;
+    }
+    .quest-title{
+        margin-right: 70px;
+    }
+    .quest-text{
+        margin-right: 90px;
+    }
+    .categury{
+        margin-right: 60px;
+    }
+    .answers-box{
+        width: 280px;
+        margin-right: 22px;
+    }
+    .answer{
+        width: 100%;
+    }
+    .btns-box{
+        width: 280px;
+        margin-right: 22px;
+    }
+    .next-quset{
+        width: 100%;
+    }
+    .important-box{
+        width: 320px;
+        right: 0px;
+    }
+    .select-categury{
+        right: 70px;
+        top: 140px;
+    }
+    .result-box{
+        right: 20px;
+    }
 }
